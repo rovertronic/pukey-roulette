@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Shell" format=3 uid="uid://cqcqguyfbhntc"]
+
+[ext_resource type="Script" uid="uid://dwekwdni2qlyl" path="res://src/ShellVariant.gd" id="1_pe6bs"]
+
+[resource]
+script = ExtResource("1_pe6bs")
+Text = "Blank"
+Empty = true
+metadata/_custom_type_script = "uid://dwekwdni2qlyl"

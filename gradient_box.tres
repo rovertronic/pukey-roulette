@@ -1,0 +1,14 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://b102545tb0wqw"]
+
+[sub_resource type="Gradient" id="Gradient_3d26l"]
+offsets = PackedFloat32Array(0, 0.1, 0.9, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.83137256, 0, 0, 0, 0.78431374, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x3v32"]
+gradient = SubResource("Gradient_3d26l")
+width = 512
+height = 2
+
+[resource]
+texture = SubResource("GradientTexture2D_x3v32")
+expand_margin_top = 10.0

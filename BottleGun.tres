@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://duovci3bpqwsm"]
+
+[ext_resource type="Shader" uid="uid://csljiswnukek" path="res://Glass.gdshader" id="1_5jh5t"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_5jh5t")
+shader_parameter/color = Color(0, 0.7878925, 0.28536785, 1)
+shader_parameter/color_coat = 0.0
+shader_parameter/oilyness = 0.1
+shader_parameter/rim_amount = 0.4
+shader_parameter/rim_shape = 4.0
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/refraction_strength = -0.1
+shader_parameter/blur_amount = 4.0
+shader_parameter/roughness_affect = 0.0
+shader_parameter/roughness = 0.2

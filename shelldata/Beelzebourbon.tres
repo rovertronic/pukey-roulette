@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Shell" format=3 uid="uid://c5kl3fk3pv8d"]
+
+[ext_resource type="Script" uid="uid://dwekwdni2qlyl" path="res://src/ShellVariant.gd" id="1_88v32"]
+
+[resource]
+script = ExtResource("1_88v32")
+Col = Color(0.99864453, 0.73989135, 0, 1)
+Text = "Beelzebourbon - ABV 5
+Gives Doping Needle Item"
+ABV = 5
+metadata/_custom_type_script = "uid://dwekwdni2qlyl"

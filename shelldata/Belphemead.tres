@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Shell" format=3 uid="uid://d4lt2xtqmtq6t"]
+
+[ext_resource type="Script" uid="uid://dwekwdni2qlyl" path="res://src/ShellVariant.gd" id="1_r8b12"]
+
+[resource]
+script = ExtResource("1_r8b12")
+Col = Color(0, 0.4862745, 0.88235295, 1)
+Text = "Belphemead - ABV 1
+Gives Handcuffs"
+ABV = 1
+metadata/_custom_type_script = "uid://dwekwdni2qlyl"

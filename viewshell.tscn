@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://62blsgod4dw1"]
+
+[ext_resource type="Script" uid="uid://il66kb466pxp" path="res://src/view_shell.gd" id="1_uq5vw"]
+[ext_resource type="PackedScene" uid="uid://bjw7r1taotqb6" path="res://shell.blend" id="2_j4a7a"]
+[ext_resource type="Material" uid="uid://bxuwivr1fn40s" path="res://Clear.tres" id="3_hwvw0"]
+[ext_resource type="Script" uid="uid://dixydxlrnv64k" path="res://src/selectible.gd" id="4_swgt1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xx07k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2cqfq"]
+size = Vector3(0.2, 0.27288818, 0.2)
+
+[node name="viewshell" type="Node3D" unique_id=1056355734 node_paths=PackedStringArray("ShotMesh", "MySelectible")]
+transform = Transform3D(1.0000001, 0, 7.4439484e-16, -1.7763568e-15, 1, 0, 7.443948e-16, 3.5527137e-15, 1.0000001, 0, 0, 0)
+script = ExtResource("1_uq5vw")
+ShotMesh = NodePath("shell/shot")
+MySelectible = NodePath("shell/StaticBody3D")
+
+[node name="shell" parent="." unique_id=1913822147 instance=ExtResource("2_j4a7a")]
+transform = Transform3D(0.9999999, 2.6446214e-30, -7.4439474e-16, 1.7763566e-15, 1, -1.3223107e-30, -7.443947e-16, -3.5527133e-15, 0.9999999, 5.9604645e-08, 0.11634314, -5.9604645e-08)
+
+[node name="shot" parent="shell" index="0" unique_id=843317312]
+surface_material_override/0 = SubResource("StandardMaterial3D_xx07k")
+surface_material_override/1 = ExtResource("3_hwvw0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="shell" unique_id=849920490]
+script = ExtResource("4_swgt1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="shell/StaticBody3D" unique_id=1520330551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013092041, 0)
+shape = SubResource("BoxShape3D_2cqfq")
+
+[editable path="shell"]

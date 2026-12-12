@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Shell" format=3 uid="uid://rju5qwucp5sy"]
+
+[ext_resource type="Script" uid="uid://dwekwdni2qlyl" path="res://src/ShellVariant.gd" id="1_nm6e7"]
+
+[resource]
+script = ExtResource("1_nm6e7")
+Col = Color(0.86020935, 0, 0.3171615, 1)
+Text = "Hellquila - ABV 5"
+ABV = 5
+metadata/_custom_type_script = "uid://dwekwdni2qlyl"
