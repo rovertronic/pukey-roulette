@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_tdacj")
 Col = Color(0.85794115, 0.5359864, 0.916681, 1)
-Text = "Hellmouth - ABV 1"
+Text = "Hellmouth"
 ABV = 1
 metadata/_custom_type_script = "uid://dwekwdni2qlyl"

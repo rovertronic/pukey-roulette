@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_oa4yk")
 Col = Color(0.62649465, 0.34254995, 1, 1)
-Text = "Lucifabsinthe - ABV 1
-Gives Coin Item"
-ABV = 5
+Text = "Lucifabsinthe
+Gives Item: Heaven or Hell"
+ABV = 1
 metadata/_custom_type_script = "uid://dwekwdni2qlyl"

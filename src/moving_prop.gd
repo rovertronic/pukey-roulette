@@ -6,6 +6,7 @@ var Target : Transform3D
 var Delta : float
 var Active : bool = false
 var Finish : bool = false
+var Speed : float = .05
 
 func move_to(node : Node3D) -> void:
 	Finish = false
@@ -24,7 +25,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if Active:
-		Delta += .05
+		Delta += Speed
 	
 	if Delta >= 1.0:
 		Delta = 1.0

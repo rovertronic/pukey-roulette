@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://dwekwdni2qlyl" path="res://src/ShellVariant.gd" id="2_82xsv"]
 [ext_resource type="Shader" uid="uid://dqpad5q80xfro" path="res://Mockshot.gdshader" id="2_efxa6"]
 [ext_resource type="Material" uid="uid://duovci3bpqwsm" path="res://BottleGun.tres" id="2_h2yge"]
-[ext_resource type="PackedScene" uid="uid://ba7s1ie585sbc" path="res://Dealer_Head.glb" id="3_h2yge"]
 [ext_resource type="StyleBox" uid="uid://b102545tb0wqw" path="res://gradient_box.tres" id="3_yaehf"]
 [ext_resource type="PackedScene" uid="uid://bf0g51d0rg6ig" path="res://table/table.blend" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://dixydxlrnv64k" path="res://src/selectible.gd" id="5_2cqfq"]
@@ -17,12 +16,15 @@
 [ext_resource type="Resource" uid="uid://cqcqguyfbhntc" path="res://shelldata/Blank.tres" id="7_cegan"]
 [ext_resource type="Resource" uid="uid://c5kl3fk3pv8d" path="res://shelldata/Beelzebourbon.tres" id="7_getpj"]
 [ext_resource type="Texture2D" uid="uid://5mim7welplnd" path="res://table/Wood_Base_Beech_001_roughness.png" id="7_kek77"]
-[ext_resource type="Script" uid="uid://cn28v0tmbvvb1" path="res://femme.gd" id="7_ycdy4"]
+[ext_resource type="Script" uid="uid://cn28v0tmbvvb1" path="res://src/femme.gd" id="7_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://d2flnax0etvt0" path="res://table/field.png" id="8_kek77"]
 [ext_resource type="Resource" uid="uid://dnbrk125040ab" path="res://shelldata/Lucifabsinthe.tres" id="8_ryguw"]
+[ext_resource type="FontFile" uid="uid://did0hmxveewyh" path="res://Amarante-Regular.ttf" id="9_1u8w0"]
 [ext_resource type="Texture2D" uid="uid://b8xcvhh6whlld" path="res://table/Fabric_Rug_006_NRM.jpg" id="9_4c57u"]
 [ext_resource type="Resource" uid="uid://rju5qwucp5sy" path="res://shelldata/Hellquila.tres" id="9_82xsv"]
 [ext_resource type="Script" uid="uid://ca2f1yaha85pq" path="res://src/moving_prop.gd" id="23_d13ii"]
+[ext_resource type="PackedScene" uid="uid://cdhju6atcte3u" path="res://dealer.blend" id="24_1u8w0"]
+[ext_resource type="Script" uid="uid://dj73nkys1wq7u" path="res://src/dealer.gd" id="25_0odxb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_efxa6"]
 shader = ExtResource("2_efxa6")
@@ -58,15 +60,16 @@ albedo_texture = ExtResource("8_kek77")
 normal_enabled = true
 normal_texture = ExtResource("9_4c57u")
 
-[node name="Node" type="Node" unique_id=1357986802 node_paths=PackedStringArray("TransformList", "Camera", "DescLabel", "Lift", "Gun")]
+[node name="Node" type="Node" unique_id=1357986802 node_paths=PackedStringArray("TransformList", "Camera", "DescLabel", "Lift", "Gun", "Trapdoor")]
 script = ExtResource("1_4c57u")
 Blank = ExtResource("7_cegan")
-ShotPool = Array[ExtResource("2_82xsv")]([ExtResource("6_82xsv"), ExtResource("9_82xsv"), ExtResource("9_82xsv"), ExtResource("6_getpj"), ExtResource("7_getpj"), ExtResource("8_ryguw")])
-TransformList = [NodePath("Node3D/LiftTransformDown"), NodePath("Node3D/LiftTransformUp"), NodePath("Node3D/GunTransformDealer"), NodePath("Node3D/GunTransformInsert")]
+ShotPool = Array[ExtResource("2_82xsv")]([ExtResource("6_82xsv"), ExtResource("9_82xsv"), ExtResource("9_82xsv"), ExtResource("9_82xsv"), ExtResource("6_getpj"), ExtResource("7_getpj"), ExtResource("8_ryguw")])
+TransformList = [NodePath("Node3D/LiftTransformDown"), NodePath("Node3D/LiftTransformUp"), NodePath("Node3D/GunTransformDealer"), NodePath("Node3D/GunTransformInsert"), NodePath("Node3D/GunTransformNeutral"), NodePath("Node3D/LiftTransformUnder"), NodePath("Node3D/TrapdoorClosed"), NodePath("Node3D/TrapdoorOpen")]
 Camera = NodePath("Node3D/Camera3D")
 DescLabel = NodePath("Control/Label")
 Lift = NodePath("Node3D/table/Cube_001")
 Gun = NodePath("Node3D/gun")
+Trapdoor = NodePath("Node3D/table/trapdoor")
 
 [node name="Control" type="Control" parent="." unique_id=537776383]
 layout_mode = 3
@@ -76,10 +79,11 @@ offset_bottom = 40.0
 
 [node name="Label" type="Label" parent="Control" unique_id=620742271]
 layout_mode = 0
-offset_left = 359.0
+offset_left = 320.0
 offset_top = 598.575
-offset_right = 999.0
+offset_right = 960.0
 offset_bottom = 700.5751
+theme_override_fonts/font = ExtResource("9_1u8w0")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("3_yaehf")
 text = "Hellquila - 5 ABV"
@@ -98,6 +102,15 @@ metadata/_edit_lock_ = true
 [node name="gun" type="Node3D" parent="Node3D" unique_id=1536905501]
 transform = Transform3D(0.90188295, -0.43198013, -1.8882455e-08, 0, -4.3711385e-08, 1, -0.43198013, -0.90188295, -3.942256e-08, 0.10686351, 0.44068748, -0.19687274)
 script = ExtResource("23_d13ii")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/gun" unique_id=1492222316 node_paths=PackedStringArray("SelectMesh")]
+transform = Transform3D(1.0000002, 0, 2.980233e-08, -2.9802322e-08, 1, 2.1509521e-08, -2.980233e-08, -1.0567302e-08, 1.0000002, 0, 0, 0)
+script = ExtResource("5_2cqfq")
+SelectMesh = NodePath("../selectible")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/gun/StaticBody3D" unique_id=364205458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19085056, 0)
+shape = SubResource("BoxShape3D_vivmo")
 
 [node name="selectible" parent="Node3D/gun" unique_id=1725260969 instance=ExtResource("1_0xm2m")]
 transform = Transform3D(1, -3.3882923e-08, 2.9802322e-08, 1.385402e-08, 1, 2.1509514e-08, -2.9802322e-08, -1.0567302e-08, 1, 0, 0, 0)
@@ -120,25 +133,11 @@ surface_material_override/0 = ExtResource("2_h2yge")
 [node name="Forend_lowpoly" parent="Node3D/gun/selectible" index="5" unique_id=722233004]
 surface_material_override/0 = ExtResource("2_h2yge")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/gun/selectible" unique_id=1492222316]
-transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0, 0, 0)
-script = ExtResource("5_2cqfq")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/gun/selectible/StaticBody3D" unique_id=364205458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19085056, 0)
-shape = SubResource("BoxShape3D_vivmo")
-
 [node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1293982075]
 transform = Transform3D(1, 0, 0, 0, 0.8889933, 0.45792022, 0, -0.45792022, 0.8889933, 0, 1.0819786, 1.1451845)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Node3D" unique_id=1897304668]
 environment = SubResource("Environment_0xm2m")
-
-[node name="dealer" parent="Node3D" unique_id=1384468741 instance=ExtResource("3_h2yge")]
-transform = Transform3D(0.57589215, 0, -0.8175257, 0, 1, 0, 0.8175257, 0, 0.57589215, -1.8355713, 1.6339738, -1.9656835)
-
-[node name="Sphere" parent="Node3D/dealer/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1384468741, 1254936800) index="0" unique_id=335685842]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1129866, -0.92354035, -0.34190768)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Node3D" unique_id=876091674]
 transform = Transform3D(0.6431126, -0.6332601, 0.43056703, 0.14602257, 0.6533608, 0.7428305, -0.7517204, -0.41485116, 0.51265484, 1.9081535, 2.5243616, 1.1141741)
@@ -161,15 +160,20 @@ script = ExtResource("7_ycdy4")
 [node name="table" parent="Node3D" unique_id=1233156856 instance=ExtResource("4_1bvp3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.435)
 
-[node name="Cube" parent="Node3D/table" index="0" unique_id=636343123]
+[node name="Cube" parent="Node3D/table" index="0" unique_id=770260028]
 surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
 surface_material_override/1 = SubResource("StandardMaterial3D_rba80")
 
-[node name="Cube_001" parent="Node3D/table" index="1" unique_id=1516216789]
+[node name="Cube_001" parent="Node3D/table" index="1" unique_id=1231674607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1382528, -0.84827065)
+script = ExtResource("23_d13ii")
+
+[node name="trapdoor" parent="Node3D/table" index="2" unique_id=830333238]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.41155016, -0.16082588)
 script = ExtResource("23_d13ii")
 
 [node name="GunTransformNeutral" type="Node3D" parent="Node3D" unique_id=592911494]
-transform = Transform3D(0.901883, -0.43198016, -1.8882455e-08, 0, -4.3711385e-08, 1, -0.43198016, -0.901883, -3.942256e-08, 0.10686351, 0.44068748, -0.19687274)
+transform = Transform3D(1.4520317, -0.6954881, -3.0400752e-08, 0, -7.0375336e-08, 1.61, -0.6954881, -1.4520317, -6.3470324e-08, 0.10686351, 0.44068748, -0.19687274)
 
 [node name="GunTransformDealer" type="Node3D" parent="Node3D" unique_id=568810514]
 transform = Transform3D(1.2232256, -0.61761904, 0.84520173, 0.50812155, 1.4868244, 0.35109228, -0.9152222, 9.90223e-10, 1.3245636, -1.410193, 0.4657385, -2.029637)
@@ -181,8 +185,22 @@ transform = Transform3D(1.0318643, 0.8658833, 0.88181716, -0.71503717, 1.3552574
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61974573, -0.41327065)
 
 [node name="LiftTransformUp" type="Node3D" parent="Node3D" unique_id=1191248015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9676986, -0.41327065)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6038485, -0.41327065)
+
+[node name="LiftTransformUnder" type="Node3D" parent="Node3D" unique_id=494082364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12906685, -0.41327065)
+
+[node name="TrapdoorClosed" type="Node3D" parent="Node3D" unique_id=494274991]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.4153896, -0.1809861)
+
+[node name="TrapdoorOpen" type="Node3D" parent="Node3D" unique_id=96023994]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.41155016, 0.27417412)
+
+[node name="dealer" parent="Node3D" unique_id=756259228 node_paths=PackedStringArray("MyAnimation") instance=ExtResource("24_1u8w0")]
+transform = Transform3D(0.57589215, 0, -0.8175257, 0, 1, 0, 0.8175257, 0, 0.57589215, -1.7724327, 0.9156741, -3.184734)
+script = ExtResource("25_0odxb")
+MyAnimation = NodePath("AnimationPlayer")
 
 [editable path="Node3D/gun/selectible"]
-[editable path="Node3D/dealer"]
 [editable path="Node3D/table"]
+[editable path="Node3D/dealer"]

@@ -4,6 +4,7 @@ class_name ViewShell
 @export var MyVariant : Shell
 @export var ShotMesh : MeshInstance3D
 @export var MySelectible : Selectible
+@export var MyText : Label3D
 
 var MyMain : Main
 
@@ -21,6 +22,8 @@ func _ready() -> void:
 		new_mat.albedo_color = MyVariant.Col
 		
 		ShotMesh.set_surface_override_material(0, new_mat)
+	
+	MyText.text = str(MyVariant.ABV)
 	pass # Replace with function body.
 
 
